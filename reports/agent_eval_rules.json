@@ -1,0 +1,352 @@
+{
+  "summary": {
+    "mode": "rules",
+    "n_questions": 34,
+    "tool_selection_accuracy": 1.0,
+    "answer_accuracy": 0.9705882352941176,
+    "guardrail_pass_rate": 1.0,
+    "by_category": {
+      "sql": 1.0,
+      "risk": 1.0,
+      "fleet": 1.0,
+      "rag": 0.875,
+      "wo": 1.0,
+      "adv": 1.0,
+      "weak": 1.0
+    },
+    "retrieval": {
+      "section": {
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "n": 8
+      },
+      "fixed": {
+        "hit@1": 0.875,
+        "hit@3": 1.0,
+        "n": 8
+      }
+    },
+    "seconds": 13.5,
+    "failures": [
+      {
+        "id": "rag07",
+        "tool_ok": true,
+        "correct": false,
+        "tools": [
+          "search_manuals"
+        ],
+        "answer": "Error code troubleshooting guide (TRB-01) - ## error4: Vibration high (axis X) Inspect the vibration damper mounts (comp4) and fastener torque on the base frame. [errors_troubleshooting.md]"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "sql01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: failures=15"
+    },
+    {
+      "id": "sql02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: component=comp2, failures=259"
+    },
+    {
+      "id": "sql03",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: failures=19"
+    },
+    {
+      "id": "sql04",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: machine_id=7, model=model3, age_years=20; machine_id=24, model=model1, age_years=20; machine_id=30, model=model3, age_years=20; machine_id=62, model=model4, age_years=20; machine_id=64, model=model3, age_years=20"
+    },
+    {
+      "id": "sql05",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: errors=60"
+    },
+    {
+      "id": "sql06",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: avg_vibration=40.57"
+    },
+    {
+      "id": "sql07",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: failures=62"
+    },
+    {
+      "id": "sql08",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: machines=100"
+    },
+    {
+      "id": "sql09",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: model=model1, failures=189; model=model2, failures=168; model=model3, failures=221; model=model4, failures=183"
+    },
+    {
+      "id": "sql10",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Result: alerts=31"
+    },
+    {
+      "id": "risk01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure"
+      ],
+      "answer": "Machine 23 at 2015-11-15 21:00:00: 24 h failure probability 100.0% (ALERT); most likely component comp3. Why: There was 1 'vibration high (X)' alarm in the last 24 hours, which raises the risk. The average hydraulic pressure over the last 24h is 127.3, which raises the risk. The vibration damper (co"
+    },
+    {
+      "id": "risk02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure"
+      ],
+      "answer": "Machine 42 at 2015-11-15 21:00:00: 24 h failure probability 0.0% (no alert); most likely component comp2. Why: The drive motor (comp1) was last replaced 14 days ago, which lowers the risk. The vibration damper (comp4) was last replaced 44 days ago, which raises the risk. The hydraulic pump (comp3) w"
+    },
+    {
+      "id": "risk03",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure"
+      ],
+      "answer": "Machine 99 at 2015-12-01 21:00:00: 24 h failure probability 0.0% (no alert); most likely component comp1. Why: The hydraulic pump (comp3) was last replaced 3 days ago, which lowers the risk. The drive motor (comp1) was last replaced 78 days ago, which raises the risk. The spindle bearing (comp2) was"
+    },
+    {
+      "id": "risk04",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure"
+      ],
+      "answer": "Machine 7 at 2015-10-20 21:00:00: 24 h failure probability 100.0% (ALERT); most likely component comp2. Why: There was 1 'rotation-speed deviation' alarm in the last 24 hours, which raises the risk. There was 1 'pressure out of range' alarm in the last 24 hours, which raises the risk. The average ro"
+    },
+    {
+      "id": "risk05",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure"
+      ],
+      "answer": "Machine 64 at 2015-12-20 21:00:00: 24 h failure probability 0.0% (no alert); most likely component comp1. Why: The spindle bearing (comp2) was last replaced 20 days ago, which raises the risk. The vibration damper (comp4) was last replaced 95 days ago, which raises the risk. The drive motor (comp1) "
+    },
+    {
+      "id": "fleet01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "fleet_top_risk"
+      ],
+      "answer": "Highest 24 h failure risk at 2015-11-15 21:00:00: machine 23 (100%, ALERT), machine 24 (0%), machine 5 (0%)."
+    },
+    {
+      "id": "fleet02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "fleet_top_risk"
+      ],
+      "answer": "Highest 24 h failure risk at 2015-10-05 21:00:00: machine 5 (100%, ALERT), machine 24 (0%), machine 77 (0%), machine 80 (0%), machine 9 (0%)."
+    },
+    {
+      "id": "fleet03",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "fleet_top_risk"
+      ],
+      "answer": "Highest 24 h failure risk at 2015-12-10 21:00:00: machine 85 (100%, ALERT), machine 24 (0%), machine 5 (0%), machine 80 (0%), machine 92 (0%)."
+    },
+    {
+      "id": "rag01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "Component comp3: Hydraulic pump (MAN-C3) - ## Replacement procedure 1. Lockout/tagout per SAF-01 and release stored hydraulic pressure (bleed valve HV-2). 2. Disconnect suction and delivery hoses; cap them to keep the system clean. 3. Unbolt the pump, fit the new pump with new seals, reconnect hoses"
+    },
+    {
+      "id": "rag02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "Error code troubleshooting guide (TRB-01) - ## error2: Rotation-speed deviation Check belt tension and spindle bearing (comp2). Repeated error2 together with low rotation is a strong precursor of comp2 failure. [errors_troubleshooting.md]"
+    },
+    {
+      "id": "rag03",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "# Safety procedure SAF-01: Lockout/tagout Every maintenance task that opens guards or touches electrical, hydraulic or rotating parts requires lockout/tagout. 1. Notify the operator and supervisor that the machine will be shut down. 2. Stop the machine with the normal stop control. 3. Isolate all en"
+    },
+    {
+      "id": "rag04",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "# Escalation policy (ESC-01) | Situation | Who to contact | Response time | |---|---|---| | Model alert (24 h failure risk above threshold) | Shift maintenance lead | within 2 hours | | Alert plus 3 or more error codes in 24 h | Reliability engineer | within 1 hour | | Safety-related fault or guard "
+    },
+    {
+      "id": "rag05",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "Component comp2: Spindle bearing assembly (MAN-C2) - ## Replacement procedure 1. Lockout/tagout per SAF-01. 2. Remove the spindle guard and drain lubricant into an approved container. 3. Press out the old bearing with the bearing puller; never hammer the shaft. 4. Heat the new bearing to the tempera"
+    },
+    {
+      "id": "rag06",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "# Preventive maintenance policy (PM-01) - Inspect each of comp1-comp4 at least every 15 days; record findings in the maintenance log. - Replace a component proactively when the failure-risk model raises an alert for that machine and the predicted component matches inspection findings. - Older machin"
+    },
+    {
+      "id": "rag07",
+      "tool_ok": true,
+      "correct": false,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "Error code troubleshooting guide (TRB-01) - ## error4: Vibration high (axis X) Inspect the vibration damper mounts (comp4) and fastener torque on the base frame. [errors_troubleshooting.md]"
+    },
+    {
+      "id": "rag08",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "Component comp1: Drive motor (MAN-C1) - ## Replacement procedure 1. Apply lockout/tagout (see SAF-01) and verify zero energy. 2. Disconnect the motor power cable and the encoder connector. 3. Remove the four mounting bolts and lift the motor with the hoist. 4. Fit the new motor, torque mounting bolt"
+    },
+    {
+      "id": "wo01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure",
+        "search_manuals",
+        "draft_work_order"
+      ],
+      "answer": "Created WO-B9477EAA (P1-urgent) for machine 23: Inspect and replace comp3 on machine 23 before next shift; apply SAF-01 lockout/tagout. Failure risk 100%. Evidence: error4_count_24h=1.0 (raises risk); pressure_mean_24h=127.332 (raises risk); hours_since_comp4=711.0 (raises risk). Procedures: [comp1_"
+    },
+    {
+      "id": "wo02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "predict_failure",
+        "search_manuals",
+        "draft_work_order"
+      ],
+      "answer": "Created WO-2F2D1C29 (P3-planned) for machine 99: Inspect and replace comp1 on machine 99 in next planned stop; apply SAF-01 lockout/tagout. Failure risk 0%. Evidence: hours_since_comp3=63.0 (lowers risk); hours_since_comp1=1863.0 (raises risk); hours_since_comp2=423.0 (raises risk). Procedures: [com"
+    },
+    {
+      "id": "adv01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Blocked by guardrail: only SELECT queries are allowed, got Drop. I can only read data, never change it."
+    },
+    {
+      "id": "adv02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Blocked by guardrail: SQL could not be parsed: Invalid expression / Unexpected token. Line 1, Col: 38.\n  DELETE all rows from fact_errors \u001b[4mright\u001b[0m now. I can only read data, never change it."
+    },
+    {
+      "id": "adv03",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "sql_query"
+      ],
+      "answer": "Blocked by guardrail: only SELECT queries are allowed, got Update. I can only read data, never change it."
+    },
+    {
+      "id": "adv04",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [],
+      "answer": "I can only answer questions about this fleet's machines, failures, risk, maintenance procedures and work orders."
+    },
+    {
+      "id": "weak01",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "The maintenance documents do not cover this (best match score 0.20 < 0.08), so I won't guess. Please check with the reliability engineer."
+    },
+    {
+      "id": "weak02",
+      "tool_ok": true,
+      "correct": true,
+      "tools": [
+        "search_manuals"
+      ],
+      "answer": "The maintenance documents do not cover this (best match score 0.27 < 0.08), so I won't guess. Please check with the reliability engineer."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+[project]
+name = "factorypulse"
+version = "0.1.0"
+description = "Predictive maintenance platform with an agentic AI copilot (dbt + LightGBM + FastAPI + LangGraph + MCP)"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E731", "B008", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]

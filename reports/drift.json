@@ -1,0 +1,52 @@
+{
+  "reference": "Jan-Aug 2015",
+  "current": "Oct-Dec 2015",
+  "evidently_error": "No module named 'evidently'",
+  "ks_test": {
+    "volt_mean_24h": {
+      "stat": 0.0134,
+      "p_value": 0.056118640995967195,
+      "drift": false
+    },
+    "rotate_mean_24h": {
+      "stat": 0.0079,
+      "p_value": 0.5495855871387578,
+      "drift": false
+    },
+    "pressure_mean_24h": {
+      "stat": 0.0148,
+      "p_value": 0.02405718594464742,
+      "drift": false
+    },
+    "vibration_mean_24h": {
+      "stat": 0.0147,
+      "p_value": 0.027073988214872613,
+      "drift": false
+    },
+    "error1_count_24h": {
+      "stat": 0.0025,
+      "p_value": 0.9999999841812186,
+      "drift": false
+    },
+    "error2_count_24h": {
+      "stat": 0.0035,
+      "p_value": 0.9996688098582138,
+      "drift": false
+    },
+    "hours_since_comp1": {
+      "stat": 0.0857,
+      "p_value": 2.0179402652205474e-64,
+      "drift": true
+    },
+    "hours_since_comp2": {
+      "stat": 0.0879,
+      "p_value": 1.1234818095635535e-67,
+      "drift": true
+    },
+    "age_years": {
+      "stat": 0.0059,
+      "p_value": 0.8814432612858475,
+      "drift": false
+    }
+  }
+}

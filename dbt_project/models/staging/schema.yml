@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: stg_telemetry
+    columns:
+      - name: ts
+        tests: [not_null]
+      - name: machine_id
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('stg_machines'), field: machine_id}
+      - name: vibration
+        tests:
+          - not_null
+          - dbt_utils_free_range:
+              arguments: {min_value: 0, max_value: 200}
+  - name: stg_machines
+    columns:
+      - name: machine_id
+        tests: [unique, not_null]
+      - name: model
+        tests:
+          - accepted_values:
+              arguments: {values: ['model1', 'model2', 'model3', 'model4']}
+  - name: stg_failures
+    columns:
+      - name: component
+        tests:
+          - accepted_values:
+              arguments: {values: ['comp1', 'comp2', 'comp3', 'comp4']}
+  - name: stg_errors
+    columns:
+      - name: error_id
+        tests:
+          - accepted_values:
+              arguments: {values: ['error1', 'error2', 'error3', 'error4', 'error5']}

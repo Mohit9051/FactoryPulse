@@ -1,0 +1,72 @@
+{
+  "cusum_lift_48h_train": {
+    "volt": {
+      "hit_rate_before_failure": 0.2231578947368421,
+      "rate_at_random_times": 0.034666666666666665,
+      "lift": 6.437246963562753
+    },
+    "rotate": {
+      "hit_rate_before_failure": 0.3410526315789474,
+      "rate_at_random_times": 0.04933333333333333,
+      "lift": 6.913229018492177
+    },
+    "pressure": {
+      "hit_rate_before_failure": 0.20421052631578948,
+      "rate_at_random_times": 0.050333333333333334,
+      "lift": 4.057162774485883
+    },
+    "vibration": {
+      "hit_rate_before_failure": 0.28,
+      "rate_at_random_times": 0.054,
+      "lift": 5.185185185185186
+    },
+    "any_sensor": {
+      "hit_rate_before_failure": 0.8863157894736842,
+      "rate_at_random_times": 0.17933333333333334,
+      "lift": 4.942281353942477
+    },
+    "n_failures": 475
+  },
+  "cusum_lift_48h_test": {
+    "volt": {
+      "hit_rate_before_failure": 0.18888888888888888,
+      "rate_at_random_times": 0.032,
+      "lift": 5.902777777777778
+    },
+    "rotate": {
+      "hit_rate_before_failure": 0.4222222222222222,
+      "rate_at_random_times": 0.052,
+      "lift": 8.11965811965812
+    },
+    "pressure": {
+      "hit_rate_before_failure": 0.22777777777777777,
+      "rate_at_random_times": 0.05733333333333333,
+      "lift": 3.9728682170542635
+    },
+    "vibration": {
+      "hit_rate_before_failure": 0.2777777777777778,
+      "rate_at_random_times": 0.050333333333333334,
+      "lift": 5.518763796909492
+    },
+    "any_sensor": {
+      "hit_rate_before_failure": 0.9166666666666666,
+      "rate_at_random_times": 0.17933333333333334,
+      "lift": 5.111524163568773
+    },
+    "n_failures": 180
+  },
+  "spc_example": {
+    "machine_id": 99,
+    "sensor": "vibration",
+    "n_change_points": 0,
+    "n_out_of_control_days": 12
+  },
+  "settings": {
+    "k": 2.0,
+    "h": 10.0,
+    "short_window_h": 3,
+    "baseline_days": 7,
+    "lookback_h": 48,
+    "tuned_on": "train months only"
+  }
+}

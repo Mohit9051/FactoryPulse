@@ -1,0 +1,15 @@
+{
+  "prior_no_skill_auprc": 0.018267929634641408,
+  "ablation_auprc": {
+    "sensors_only": 0.24773774330137102,
+    "error_codes_only": 0.7024000653651414,
+    "component_age_only": 0.31788433598970145,
+    "machine_info_only": 0.024375194652791005,
+    "all_except_component_age": 0.9944122244494245,
+    "all_features": 0.9990550836897096
+  },
+  "unseen_machines_auprc": 0.999837561595968,
+  "unseen_machines_prior": 0.01962110960757781,
+  "early_warning_24_48h_auprc": 0.8326356374246876,
+  "early_warning_24_48h_prior": 0.018111647139903514
+}

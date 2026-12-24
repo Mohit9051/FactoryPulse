@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    # Freshness = "did the pipeline load data recently?" (dbt source freshness).
+    # The dataset itself is historical (2015), so we check the load timestamp, not the event time.
+    config:
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+    tables:
+      - name: telemetry
+      - name: errors
+      - name: maint
+      - name: failures
+      - name: machines

@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: dim_machine
+    description: One row per machine (model, age).
+    columns:
+      - name: machine_id
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: fact_failures
+    description: Component failure events (the prediction target).
+    columns:
+      - name: machine_id
+        tests:
+          - relationships:
+              arguments: {to: ref('dim_machine'), field: machine_id}
+  - name: fact_maintenance
+    columns:
+      - name: is_failure_repair
+        tests:
+          - accepted_values:
+              arguments: {values: [0, 1]}
+  - name: fact_telemetry_daily
+    columns:
+      - name: vibration_mean
+        tests: [not_null]
+  - name: feature_store
+    description: ML training table - past-only features + 24 h failure label.
+    columns:
+      - name: label_fail_24h
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [0, 1]}
+      - name: label_component
+        tests:
+          - accepted_values:
+              arguments: {values: ['none', 'comp1', 'comp2', 'comp3', 'comp4']}

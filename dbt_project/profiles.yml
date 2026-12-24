@@ -1,0 +1,18 @@
+# Local warehouse = DuckDB (free, zero setup). Snowflake target below is optional.
+factorypulse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('FP_WAREHOUSE', '../data/warehouse.duckdb') }}"
+      threads: 2
+    # snowflake:            # pip install dbt-snowflake, then: dbt build --target snowflake
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+    #   role: ACCOUNTADMIN
+    #   database: FACTORYPULSE
+    #   warehouse: COMPUTE_WH
+    #   schema: PUBLIC
+    #   threads: 4

@@ -1,0 +1,28 @@
+# Optional: local Kubernetes deployment (kind/minikube). Build first: docker build -t factorypulse:0.1 .
+# kind load docker-image factorypulse:0.1 && kubectl apply -f k8s/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: factorypulse-api}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: factorypulse-api}}
+  template:
+    metadata: {labels: {app: factorypulse-api}}
+    spec:
+      containers:
+        - name: api
+          image: factorypulse:0.1
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 10}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, initialDelaySeconds: 30}
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {cpu: "1", memory: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: factorypulse-api}
+spec:
+  selector: {app: factorypulse-api}
+  ports: [{port: 80, targetPort: 8000}]

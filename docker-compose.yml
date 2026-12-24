@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      FP_API_URL: http://api:8000          # dashboard agent calls the API service over HTTP
+    depends_on: [api]
+  ollama:                       # local LLM for the copilot (pull a model once: see README)
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  ollama:
