@@ -1,0 +1,13 @@
+data/raw/*.csv
+data/*.duckdb*
+data/chroma/
+artifacts/
+mlflow.db
+mlruns/
+mlartifacts/
+dbt_project/target/
+dbt_project/logs/
+logs/
+__pycache__/
+.venv/
+*.pyc
